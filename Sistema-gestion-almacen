@@ -1,0 +1,131 @@
+# Sistema de Gestión de Almacén TI v2.0 — Resumen de Cambios
+
+## Resumen
+
+Se reestructuró completamente el sistema de gestión de inventario de TI, pasando de una arquitectura monolítica con bugs críticos a una arquitectura modular de 8 módulos funcional y probada.
+
+---
+
+## Credenciales del Sistema
+
+| Usuario | Contraseña |
+|---------|-----------|
+| `admin` | `admin123` |
+
+> [!WARNING]
+> Cambie la contraseña del administrador después del primer inicio.
+
+---
+
+## Módulos Implementados
+
+### 1. Autenticación (Login)
+- Cookie-based authentication
+- Múltiples usuarios TI soportados
+- Gestión de usuarios (crear, activar/desactivar)
+
+### 2. Dashboard
+- Estadísticas en tiempo real (equipos, disponibles, asignados, en reparación)
+- Contadores por tipo: Equipos INAF, Consumibles, Flotas
+- Gráfico de equipos por categoría (Chart.js)
+- Actividad reciente (últimos 10 movimientos)
+- Acciones rápidas
+
+### 3. Catálogo de Items (Equipos)
+- CRUD completo con filtros por tipo y estado
+- **INAF opcional** (nullable) — solo para equipos que lo requieren
+- Tipo de Item: EquipoConINAF, Consumible, Flota
+- Estados: Disponible, Asignado, EnReparacion, ParaDescargo, DanadoParaDescargo, Descartado
+- Detalle de equipo con historial completo de usuarios anteriores
+- Cambio de estado con log automático
+- DataTables con búsqueda y paginación
+
+### 4. Categorías
+- CRUD completo con tipo de item por defecto
+- Flag "Requiere INAF" por categoría
+- Auto-selección de tipo al crear un equipo
+- Datos semilla: Computadora, Monitor, CPU, Impresora, Laptop, Mouse, Teclado, Memoria USB, Adaptador de Red, Cable, Celular, Tablet
+
+### 5. Departamentos
+- CRUD completo con código, nombre, ubicación
+- Vista de detalle con colaboradores y equipos asignados
+- **Impresoras y equipos compartidos se asignan a departamentos**
+- Datos semilla: TI, RRHH, Contabilidad, Administración, Dirección General
+
+### 6. Colaboradores (antes "Users")
+- CRUD con departamento (FK real), cargo, cédula/ID
+- Vista de perfil con equipos asignados y historial
+- Endpoint AJAX para filtrar por departamento
+
+### 7. Asignaciones
+- Asignar a **Colaborador O Departamento**
+- **INAF se ingresa manualmente** al momento de asignar
+- Devolución con selección de estado destino
+- Historial completo (activas + devueltas)
+- Generación automática de documento HTML (entrega/devolución)
+
+### 8. Movimientos (Historial Inmutable)
+- Registro automático de cada operación
+- Filtros por fecha, tipo, término de búsqueda
+- Tipos: Asignación, Devolución, CambioEstado, AsignacionINAF, Descargo, Descarte
+
+### Extras
+- **Búsqueda Global**: por INAF, serial, marca, modelo, nombre, departamento
+- **Reportes**: Generación de reportes de equipo con historial
+- **Navegación**: Sidebar con todas las secciones organizadas
+
+---
+
+## Bugs Corregidos
+
+| Bug | Solución |
+|-----|----------|
+| Enum mismatch (Available vs Disponible) | Enums reescritos completamente en español |
+| INAF obligatorio para todos los items | INAF ahora es `nullable` |
+| Global QueryFilter bloqueaba historial | Eliminado el QueryFilter |
+| Dashboard con contadores en 0 | Dashboard con datos reales del DB |
+| Sin autenticación | Cookie Authentication implementada |
+| User como string para departamento | FK real a tabla Department |
+
+---
+
+## Arquitectura de Archivos
+
+### Modelos Nuevos
+- `AdminUser.cs` — Usuarios del sistema TI
+- `Collaborator.cs` — Colaboradores de la empresa (reemplaza User)
+- `Department.cs` — Departamentos con código
+- `MovementLog.cs` — Historial inmutable de movimientos
+- `ViewModels.cs` — Todos los ViewModels consolidados
+
+### Modelos Actualizados
+- `Item.cs` — INAF nullable, ItemType, ItemStatus corregidos
+- `Category.cs` — DefaultItemType, RequiresINAF
+- `Assignment.cs` — CollaboratorId/DepartmentId nullable
+
+### Modelos Eliminados
+- `AssignmentHistory.cs` — Reemplazado por MovementLog
+- `User.cs` — Reemplazado por Collaborator
+- `ErrorViewModel.cs` — Movido a ViewModels.cs
+
+---
+
+## Verificación
+
+````carousel
+![Dashboard con estadísticas en tiempo real](C:/Users/chich/.gemini/antigravity/brain/8804783a-5587-435b-9946-da1189b8180d/dashboard_view_1775610219095.png)
+<!-- slide -->
+![Categorías con datos semilla cargados](C:/Users/chich/.gemini/antigravity/brain/8804783a-5587-435b-9946-da1189b8180d/categories_view_1775610243456.png)
+<!-- slide -->
+![Departamentos con datos semilla](C:/Users/chich/.gemini/antigravity/brain/8804783a-5587-435b-9946-da1189b8180d/departments_view_1775610251305.png)
+````
+
+- ✅ Proyecto compila sin errores (0 warnings, 0 errors)
+- ✅ Login funciona con credenciales `admin`/`admin123`
+- ✅ Dashboard carga con estadísticas reales
+- ✅ Categorías muestra datos semilla (12 categorías)
+- ✅ Departamentos muestra datos semilla (5 departamentos)
+- ✅ Todas las páginas son navegables desde el sidebar
+- ✅ Base de datos se crea automáticamente al iniciar
+
+![Flujo de login completo](C:/Users/chich/.gemini/antigravity/brain/8804783a-5587-435b-9946-da1189b8180d/login_test_1775610158138.webp)
