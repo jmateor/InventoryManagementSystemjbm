@@ -1,0 +1,6 @@
+  Determinando los proyectos que se van a restaurar...
+E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj : error NU1102: No se encuentra el paquete System.Text.Encoding con la versi├│n (>= 4.3.0)
+E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj : error NU1102:   - Versiones encontradas en Microsoft Visual Studio Offline Packages: 2 [ versi├│n m├ís cercana: 4.0.11 ]
+E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj : error NU1102:   - No se tuvieron en cuenta las versiones de C:\Program Files\dotnet\library-packs
+E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj : error NU1102:   - No se tuvieron en cuenta las versiones de nuget.org
+  No se pudo restaurar E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj (en 488 ms).

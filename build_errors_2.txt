@@ -1,0 +1,21 @@
+  Determinando los proyectos que se van a restaurar...
+  Todos los proyectos est├ín actualizados para la restauraci├│n.
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(166,17): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(175,38): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(177,17): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(192,28): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(162,53): warning CS8620: El argumento de tipo "IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string Notes>>" no se puede usar para el par├ímetro "second" de tipo "IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>>" en "IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>> Enumerable.Concat<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>>(IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>> first, IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>> second)" debido a las diferencias en la nulabilidad de los tipos de referencia. [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+
+ERROR al compilar.
+
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(162,53): warning CS8620: El argumento de tipo "IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string Notes>>" no se puede usar para el par├ímetro "second" de tipo "IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>>" en "IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>> Enumerable.Concat<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>>(IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>> first, IEnumerable<<anonymous type: DateTime Date, string Inaf, string Detail, string? Notes>> second)" debido a las diferencias en la nulabilidad de los tipos de referencia. [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(166,17): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(175,38): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(177,17): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+E:\para crear sistema de inventario\InventoryManagementSystem\Services\PdfService.cs(192,28): error CS0103: El nombre 'tableRows' no existe en el contexto actual [E:\para crear sistema de inventario\InventoryManagementSystem\InventoryManagementSystem.csproj]
+    1 Advertencia(s)
+    4 Errores
+
+Tiempo transcurrido 00:00:03.95
+
+Hay actualizaciones de carga de trabajo disponibles. Ejecute "dotnet workload list" para obtener m├ís informaci├│n.

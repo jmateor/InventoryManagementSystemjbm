@@ -31,14 +31,43 @@ builder.Services.AddScoped<IInventoryService, InventoryService>();
 builder.Services.AddScoped<IAssignmentService, AssignmentService>();
 builder.Services.AddScoped<ISearchService, SearchService>();
 builder.Services.AddScoped<IPdfService, PdfService>();
+builder.Services.AddScoped<IExcelService, ExcelService>();
+builder.Services.AddScoped<IBarcodeService, BarcodeService>();
 
 var app = builder.Build();
 
-// Ensure database is created (primera vez: crea el esquema + datos semilla)
+// Apply migrations and seed data at startup
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    context.Database.EnsureCreated();
+    var logger = scope.ServiceProvider.GetRequiredService<ILogger<Program>>();
+
+    try
+    {
+        // Use EnsureCreated to natively create all tables based on current model classes
+        context.Database.EnsureCreated();
+        logger.LogInformation("Database migrated successfully.");
+
+        if (!context.AdminUsers.Any())
+        {
+            context.AdminUsers.Add(new InventoryManagementSystem.Models.AdminUser
+            {
+                Username = "admin",
+                PasswordHash = InventoryManagementSystem.Helpers.PasswordHasher.HashPassword("admin123"),
+                FullName = "Administrador Almacén TD",
+                Email = "admin@almacentd.com",
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            });
+            context.SaveChanges();
+            logger.LogInformation("Default admin user created.");
+        }
+    }
+    catch (Exception ex)
+    {
+        logger.LogError(ex, "An error occurred while migrating or seeding the database.");
+        throw;
+    }
 }
 
 // Configure the HTTP request pipeline
